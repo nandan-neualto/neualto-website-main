@@ -1330,13 +1330,21 @@
             .catch(function () { /* best effort - a click still works */ });
         }
       };
-      if ('IntersectionObserver' in window) {
+      // The header's "Office Tour" link is always on screen, so it warms the
+      // host on intent (hover/focus) rather than on visibility - otherwise every
+      // page view on the site would ping Render.
+      var inPage = links.filter(function (link) { return !link.closest('header'); });
+      links.filter(function (link) { return link.closest('header'); }).forEach(function (link) {
+        link.addEventListener('pointerenter', warmUp);
+        link.addEventListener('focus', warmUp);
+      });
+      if (inPage.length && 'IntersectionObserver' in window) {
         var watcher = new IntersectionObserver(function (entries) {
           if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
           watcher.disconnect();
           warmUp();
         }, { rootMargin: '600px 0px' });
-        links.forEach(function (link) { watcher.observe(link); });
+        inPage.forEach(function (link) { watcher.observe(link); });
       }
 
       var dialog = document.createElement('dialog');

@@ -328,8 +328,9 @@ embeds it on demand; nothing of the tour lives in this repository except the
 poster images in `pics/tour/`.
 
 - **Every way in is an ordinary link** marked `data-tour-open`: the home page's
-  *Virtual Office Tour* section (`#tour`) and its Bengaluru contact card, and a
-  card on `careers.html`. Without JavaScript, or on a ctrl/middle-click, the
+  *Virtual Office Tour* section (`#tour`) and its Bengaluru contact card, a card
+  on `careers.html`, and **Office Tour** in every page's header nav. (The header
+  link warms the Render host on hover/focus, not on page load.) Without JavaScript, or on a ctrl/middle-click, the
   link opens the tour in a new tab.
 - **With JavaScript**, the `virtualTour` module in `assets/app.js` opens it in
   a full-window `<dialog>` instead, loading the viewer with `?embed=1` - its own
